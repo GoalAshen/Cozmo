@@ -1,1 +1,595 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Cozmo</title></head><body><h1>Cozmo</h1></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cozmo: screen-time limits that stay put, with a buddy that makes it lighter</title>
+<meta name="description" content="Cozmo is a Windows app for parents: locked screen-time limits, an urge blocker, parental controls, and a friendly 3D desktop buddy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='40' fill='%2378aaff'/%3E%3Ccircle cx='36' cy='48' r='6'/%3E%[...]
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:"var(--ink)", muted:"var(--muted)", bg:"var(--bg)", panel:"var(--panel)", line:"var(--line)",
+            accent:"var(--accent)", "accent-ink":"var(--accent-ink)", blue:"var(--blue)", mint:"var(--mint)", peach:"var(--peach)", lemon:"var(--lemon)", grey:"var(--grey)" },
+  fontFamily: { display:['"Baloo 2"','Trebuchet MS','system-ui','sans-serif'], body:['"Atkinson Hyperlegible"','system-ui','-apple-system','"Segoe UI"','sans-serif'] }
+}}};
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<style>
+:root{
+  --ink:#14213d; --muted:#4d5b78; --bg:#f6f8fc; --panel:#ffffff; --line:#d9e0ee;
+  --blue:#78aaff; --mint:#82e6be; --peach:#ffb496; --lemon:#ffe66e; --grey:#b9c2d0;
+  --accent:#2f5fd0; --accent-ink:#ffffff; --shadow:rgba(20,33,61,.14); --stage1:#ffffff; --stage2:#dfe8fa;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --ink:#eef2fb; --muted:#aab5cf; --bg:#0f1830; --panel:#18233f; --line:#2b3a5f;
+         --accent:#8db3ff; --accent-ink:#0f1830; --shadow:rgba(0,0,0,.45); --stage1:#22335e; --stage2:#121c38; }
+}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+@keyframes eyePulse{0%,100%{box-shadow:0 0 6px 2px rgba(255,40,40,.55)}50%{box-shadow:0 0 16px 6px rgba(255,40,40,.95)}}
+@keyframes arc{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+#wifi.on .arc{animation:arc 1.4s ease-out infinite;transform-origin:50% 100%}
+#wifi.on .a2{animation-delay:.25s}#wifi.on .a3{animation-delay:.5s}
+.arc{opacity:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="bg-bg font-body text-[17px] leading-relaxed text-ink antialiased">
+
+<header class="sticky top-0 z-20 border-b border-line bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-5xl items-center gap-5 px-5">
+    <a href="#top" class="mr-auto flex items-center gap-2 font-display text-2xl font-extrabold text-ink no-underline"><i class="inline-block h-[22px] w-[22px] rounded-full bg-blue"></i>Cozmo</a>
+    <a class="hidden font-bold text-ink no-underline sm:inline" href="#features">Features</a>
+    <a class="hidden font-bold text-ink no-underline sm:inline" href="#plans">Plans</a>
+    <a class="hidden font-bold text-ink no-underline sm:inline" href="#download">Download</a>
+    <a class="hidden font-bold text-ink no-underline sm:inline" href="#faq">FAQ</a>
+    <a class="rounded-full bg-accent px-5 py-2.5 font-bold text-accent-ink no-underline" href="#download">Get Cozmo</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="mx-auto max-w-5xl px-5">
+  <div class="grid items-center gap-9 pb-10 pt-12 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <h1 class="mb-4 font-display text-[clamp(2.4rem,7vw,4.2rem)] font-extrabold leading-[1.05]">Limits that stay put. A buddy that makes it lighter.</h1>
+      <p class="mb-4 max-w-[62ch] text-xl">Cozmo is a Windows app for parents. Set a daily screen-time limit once and it stays locked. Block apps and adult sites. Give your child a friendly 3D buddy.</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="rounded-full bg-accent px-6 py-3 font-bold text-accent-ink no-underline" href="#download">Download for Windows</a>
+        <a class="rounded-full border-2 border-line px-6 py-3 font-bold text-ink no-underline" href="#plans">See plans</a>
+      </div>
+      <p class="mt-4 text-muted">Free plan available. Every new install starts with a free trial of Max for about 12 days.</p>
+    </div>
+
+    <div>
+      <div id="stage" class="relative h-[390px] touch-pan-y select-none overflow-hidden rounded-[28px] border-2 border-line bg-[radial-gradient(120%_90%_at_50%_30%,var(--stage1),var(--stage2))]">
+        <canvas id="c" class="block h-full w-full" role="img" aria-label="Interactive 3D buddy robot. Use the buttons below to make it move."></canvas>
+
+        <div id="anchorWifi" class="pointer-events-none absolute left-0 top-0 will-change-transform">
+          <svg id="wifi" viewBox="0 0 60 40" class="h-10 w-[60px]" aria-hidden="true" fill="none" stroke="#2f9bff" stroke-width="5" stroke-linecap="round">
+            <path class="arc a3" d="M4 20a38 38 0 0 1 52 0"/><path class="arc a2" d="M13 28a25 25 0 0 1 34 0"/><path class="arc a1" d="M22 36a12 12 0 0 1 16 0"/>
+          </svg>
+        </div>
+
+        <div id="anchorBubble" class="pointer-events-none absolute left-0 top-0 will-change-transform">
+          <div id="bubble" class="origin-bottom scale-90 opacity-0 transition duration-300 ease-out">
+            <div id="bubbleBody" class="relative rounded-2xl px-4 py-2 text-[15px] font-bold text-[#10203f] shadow-md" style="background:#78aaff">
+              <span id="bubbleText"></span>
+              <i id="bubbleTail" class="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 rounded-[2px]" style="background:#78aaff"></i>
+            </div>
+          </div>
+        </div>
+
+        <div id="taskbar" class="absolute inset-x-0 bottom-0 flex items-center gap-2 border-t border-white/10 bg-[#101a33] px-3">
+          <span class="h-4 w-4 rounded-[4px]" style="background:#78aaff"></span>
+          <span class="h-4 w-4 rounded-[4px] bg-white/30"></span><span class="h-4 w-4 rounded-[4px] bg-white/30"></span><span class="h-4 w-4 rounded-[4px] bg-white/30"></span>
+          <span class="ml-auto flex items-center gap-3 text-xs font-bold text-white/80">
+            <span id="eyeWrap" class="flex items-center gap-1.5 opacity-0 transition-opacity duration-300"><span class="inline-block h-3.5 w-3.5 rounded-full bg-[radial-gradient(circle_at_50%_50%,#ff2020_0_30%,#850000_32%_100%)]" style="animation:eyePulse 1.2s ease-in-out infinite"></span>LIVE</span>
+            <span>Wi‑Fi</span><span>9:41</span>
+          </span>
+        </div>
+
+        <div id="loading" class="absolute inset-0 grid animate-pulse place-items-center px-6 text-center font-bold text-muted">Waking up your buddy…</div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2" id="chips" role="group" aria-label="Make the buddy do something"></div>
+      <div class="mt-4 flex flex-wrap gap-2" id="swatches" role="group" aria-label="Choose a buddy skin"></div>
+      <div class="mt-2 font-bold" id="skinname"></div>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-x-7 gap-y-2.5 border-y border-line py-4 font-bold">
+    <span class="flex items-center gap-2"><i class="h-2.5 w-2.5 rounded-full bg-mint"></i>No camera or microphone</span>
+    <span class="flex items-center gap-2"><i class="h-2.5 w-2.5 rounded-full bg-mint"></i>No keystroke logging</span>
+    <span class="flex items-center gap-2"><i class="h-2.5 w-2.5 rounded-full bg-mint"></i>Red eye shown whenever the live view is on</span>
+    <span class="flex items-center gap-2"><i class="h-2.5 w-2.5 rounded-full bg-mint"></i>Windows only</span>
+  </div>
+</div>
+
+<section id="features" class="py-16"><div class="mx-auto max-w-5xl px-5">
+  <h2 class="mb-6 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">What Cozmo does</h2>
+  <div class="grid gap-x-11 gap-y-8 md:grid-cols-2">
+    <div class="border-l-8 border-blue pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Hard screen-time blocker</h3><p>Pick a daily limit of up to 3 hours. Once it is set, it is locked.</p></div>
+    <div class="border-l-8 border-peach pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Urge blocker</h3><p>Before opening an app you chose, your child types a fresh 100-word paragraph.</p></div>
+    <div class="border-l-8 border-mint pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Parental controls</h3><p>Presets for ages 5–9 and 10–17. Block apps, websites and categories.</p></div>
+    <div class="border-l-8 border-lemon pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Live screen view <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p>See your child's screen over Wi-Fi.</p></div>
+    <div class="border-l-8 border-blue pl-4"><h3 class="mb-1 font-display text-xl font-semibold">A 3D desktop buddy <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p>A friendly buddy makes screen breaks lighter.</p></div>
+    <div class="border-l-8 border-mint pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Android parent app <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p>Manage your child's plan from Android.</p></div>
+    <div class="border-l-8 border-peach pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Entertaining Live</h3><p>When your child watches a film in a desktop player, the buddy settles in.</p></div>
+    <div class="border-l-8 border-lemon pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Built to resist tampering</h3><p>Cozmo runs as a protected Windows service that restarts itself.</p></div>
+  </div>
+</div></section>
+
+<section class="py-16"><div class="mx-auto max-w-5xl px-5">
+  <h2 class="mb-6 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Set up in three steps</h2>
+  <ol class="grid list-none gap-5 p-0 md:grid-cols-3">
+    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">1</span><h3 class="font-display text-xl font-semibold">Install</h3><p>Download and install Cozmo.</p></li>
+    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">2</span><h3 class="font-display text-xl font-semibold">Set limits</h3><p>Choose your child's daily screen-time limit.</p></li>
+    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">3</span><h3 class="font-display text-xl font-semibold">Take a break</h3><p>Let Cozmo help keep things on track.</p></li>
+  </ol>
+</div></section>
+
+<section id="plans" class="py-16"><div class="mx-auto max-w-5xl px-5">
+  <h2 class="mb-2 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Plans and prices</h2>
+  <p class="mb-3 text-muted">All prices in US dollars. Yearly billing is 10 months for the price of 12.</p>
+  <div class="mb-6 inline-flex rounded-full border-2 border-line bg-panel p-1" role="group" aria-label="Billing period">
+    <button id="bm" aria-pressed="true" class="rounded-full px-5 py-2 font-bold aria-pressed:bg-ink aria-pressed:text-bg">Monthly</button>
+    <button id="by" aria-pressed="false" class="rounded-full px-5 py-2 font-bold aria-pressed:bg-ink aria-pressed:text-bg">Yearly</button>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="planGrid"></div>
+  <div class="mt-6 rounded-2xl bg-lemon px-5 py-4 font-bold text-[#3a2f00]">Every new install starts with a free Max trial for about 12 days. After that it returns to Free unless you subscribe.</div>
+  <div class="mt-7 overflow-x-auto rounded-2xl border border-line bg-panel"><table class="w-full min-w-[560px] border-collapse text-center">
+    <thead><tr class="border-b border-line"><th class="p-3 text-left">Feature</th><th class="p-3">Free</th><th class="p-3">Lite</th><th class="p-3">Pro</th><th class="p-3">Max</th></tr></thead>
+    <tbody class="[&_td]:border-b [&_td]:border-line [&_td]:p-3 [&_td:first-child]:text-left [&_tr:last-child_td]:border-b-0">
+      <tr><td>Hard screen-time blocker</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td></tr>
+      <tr><td>Urge blocker</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td></tr>
+      <tr><td>Parental controls</td><td>Basic</td><td>Basic</td><td>Full</td><td>Full</td></tr>
+      <tr><td>Live screen view</td><td aria-label="Not included">–</td><td aria-label="Not included">–</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td></tr>
+      <tr><td>Entertaining Live</td><td>Limited</td><td>Full</td><td>Full</td><td>Full</td></tr>
+      <tr><td>Buddy skins</td><td>1</td><td>5</td><td>15</td><td>All 20</td></tr>
+      <tr><td>Live animated widgets</td><td aria-label="Not included">–</td><td aria-label="Not included">–</td><td aria-label="Included">✓</td><td aria-label="Included">✓</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="download" class="py-16"><div class="mx-auto max-w-5xl px-5">
+  <h2 class="mb-6 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Download</h2>
+  <div class="grid gap-5 md:grid-cols-2">
+    <div class="rounded-[18px] border-2 border-line bg-panel p-6"><h3 class="mb-1 font-display text-xl font-semibold">Cozmo for Windows</h3><p class="mb-4 text-muted">Windows 10 and 11. Install on your child's PC.</p><a id="dlWin" class="rounded-full bg-accent px-5 py-2.5 font-bold text-accent-ink no-underline">Download</a></div>
+    <div class="rounded-[18px] border-2 border-line bg-panel p-6"><h3 class="mb-1 font-display text-xl font-semibold">Cozmo Parent for Android <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p class="mb-4 text-muted">Manage Cozmo from your Android device.</p><a id="dlAnd" class="rounded-full bg-accent px-5 py-2.5 font-bold text-accent-ink no-underline">Download</a></div>
+  </div>
+  <p class="mt-5 text-muted">Already bought a plan? Run <code class="rounded bg-panel px-1.5">cozmo activate YOUR-LICENSE-KEY</code> on the child’s PC.</p>
+</div></section>
+
+<section id="faq" class="py-16"><div class="mx-auto max-w-5xl px-5">
+  <h2 class="mb-4 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Questions</h2>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Can my child turn it off?</summary><p class="mt-2.5 max-w-[62ch]">Not from a standard Windows account.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">What does the live view show, and who sees it?</summary><p class="mt-2.5 max-w-[62ch]">Only your paired parent device can see the live view.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Does Cozmo use the camera or microphone?</summary><p class="mt-2.5 max-w-[62ch]">No. It also does not log keystrokes or location.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Does it work on Mac, Linux or iPhone?</summary><p class="mt-2.5 max-w-[62ch]">No. The child’s device must run Windows 10 or 11.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">What data does the AI see?</summary><p class="mt-2.5 max-w-[62ch]">Only a generic prompt and the buddy’s name.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">How do I cancel?</summary><p class="mt-2.5 max-w-[62ch]">Cancel any time in the payment provider’s customer portal.</p></details>
+</div></section>
+
+<section class="py-16"><div class="mx-auto max-w-5xl px-5">
+  <h2 class="mb-4 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Privacy and terms in short</h2>
+  <p class="max-w-[62ch]">Cozmo is for parents and legal guardians. You may install it only on a device you own or administer, to supervise a child you are responsible for, or an adult who has agreed.</p>
+</div></section>
+</main>
+
+<footer class="border-t border-line pb-24 pt-9 text-muted"><div class="mx-auto max-w-5xl space-y-3 px-5">
+  <p>© <span id="yr"></span> Cozmo. Windows is a trademark of Microsoft; Cozmo is not affiliated with Microsoft.</p>
+  <p>Questions? <a id="mail" href="#" class="text-accent underline">Email support</a></p>
+  <p class="text-sm">3D model “Poddy M1 – Stylized Floating Robot – Posed” by <a class="text-accent underline" href="https://sketchfab.com/Exmoorbeast" target="_blank" rel="noopener">Exmoorbeast</a>.</p>
+</div></footer>
+
+<button id="botBtn" aria-expanded="false" aria-controls="bot" class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-full bg-ink py-2.5 pl-3 pr-5 font-bold text-bg shadow-lg">Help</button>
+<div id="bot" role="dialog" aria-label="Cozmo help chat" class="fixed bottom-[76px] right-4 z-40 hidden h-[min(520px,calc(100vh-110px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-xl">
+  <div class="flex items-center justify-between bg-blue px-4 py-3.5 font-display text-lg font-extrabold text-[#10203f]">Cozmo Help <button id="botX" aria-label="Close chat" class="text-2xl leading-none">×</button></div>
+  <div id="log" aria-live="polite" class="flex flex-1 flex-col gap-2.5 overflow-y-auto p-3.5"></div>
+  <div class="flex flex-wrap gap-1.5 px-3.5 pb-2" id="botChips"></div>
+  <form id="botForm" class="flex gap-2 border-t border-line p-2.5"><input id="botIn" type="text" placeholder="Ask about plans, safety, setup…" aria-label="Your question" autocomplete="off" class="min-w-0 flex-1 rounded-lg border border-line bg-bg px-3"><button class="rounded-lg bg-accent px-4 font-bold text-accent-ink">Send</button></form>
+</div>
+
+<script>
+/* ===== EDIT THESE ===== */
+const CFG = {
+  contact: "support@yourdomain.com",
+  windows: "",   // link to cozmo.exe (e.g. your GitHub Release asset)
+  android: "",   // link to the APK or Play Store page
+  checkout: { lite_monthly:"", lite_yearly:"", pro_monthly:"", pro_yearly:"", max_monthly:"", max_yearly:"" },
+  soon: ["live", "buddy", "android"]   // remove a word when that feature ships
+};
+const PLANS = [
+ {id:"free",name:"Free",m:0,y:0,c:"var(--grey)",blurb:"Core protection, free forever.",items:["Hard screen-time blocker","Urge blocker","Basic parental controls","Basic buddy animations","1 buddy skin"]},
+ {id:"lite",name:"Lite",m:2.99,y:29.90,c:"var(--mint)",blurb:"More buddy, more fun.",items:["Everything in Free","Full Entertaining Live","5 buddy skins"]},
+ {id:"pro",name:"Pro",m:5.99,y:59.90,c:"var(--blue)",pop:true,blurb:"Full parental toolkit.",items:["Everything in Lite","Full parental controls","Live screen view over Wi-Fi","Live animated widgets"]},
+ {id:"max",name:"Max",m:8.99,y:89.90,c:"var(--peach)",blurb:"Everything, all skins.",items:["Everything in Pro","All 20 buddy skins, plus new ones"]}
+];
+document.querySelectorAll("[data-soon]").forEach(b=>{ if(!CFG.soon.includes(b.dataset.soon)) b.remove(); });
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.getElementById("mail").href = "mailto:" + CFG.contact;
+function setLink(id,url){ const a=document.getElementById(id); if(url){a.href=url;} else {a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.textContent="Coming soon";} }
+setLink("dlWin",CFG.windows); setLink("dlAnd",CFG.android);
+
+let yearly=false;
+function renderPlans(){
+  const g=document.getElementById("planGrid"); g.innerHTML="";
+  PLANS.forEach(p=>{
+    const d=document.createElement("div");
+    d.className="flex flex-col overflow-hidden rounded-[20px] border-2 bg-panel "+(p.pop?"border-accent shadow-[0_12px_34px_var(--shadow)]":"border-line");
+    const price=p.m===0?"$0":"$"+(yearly?p.y:p.m).toFixed(2);
+    const per=p.m===0?"forever":(yearly?"per year":"per month");
+    const save=p.m===0?"":(yearly?"You save $"+(p.m*12-p.y).toFixed(2)+" a year":"or $"+p.y.toFixed(2)+" a year");
+    const link=p.m===0?CFG.windows:CFG.checkout[p.id+"_"+(yearly?"yearly":"monthly")];
+    d.innerHTML='<div class="h-3" style="background:'+p.c+'"></div><div class="flex flex-1 flex-col p-5"><h3 class="mb-1 font-display text-xl font-semibold">'+p.name+'</h3><p>'+price+' <span>'+per+'</span></p><p>'+save+'</p><p>'+p.blurb+'</p><ul>'+p.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+    const a=document.createElement("a"); a.className="btn mx-5 mb-5 rounded-full bg-accent px-6 py-3 text-center font-bold text-accent-ink no-underline";
+    a.textContent=p.m===0?"Download free":"Choose "+p.name;
+    if(link){a.href=link;} else {a.setAttribute("aria-disabled","true"); a.textContent="Coming soon";}
+    d.appendChild(a); g.appendChild(d);
+  });
+}
+function bill(y){ yearly=y; document.getElementById("bm").setAttribute("aria-pressed",String(!y)); document.getElementById("by").setAttribute("aria-pressed",String(y)); renderPlans(); }
+document.getElementById("bm").onclick=()=>bill(false); document.getElementById("by").onclick=()=>bill(true);
+renderPlans();
+
+/* help bot: answers from a built-in FAQ (works offline, nothing is sent anywhere) */
+const KB=[
+ {k:["price","cost","how much","pay","plan","plans","subscription"],a:"Free is $0. Lite is $2.99 a month or $29.90 a year. Pro is $5.99 a month or $59.90 a year. Max is $8.99 a month or $89.90 a year."},
+ {k:["trial","try","free trial"],a:"Every new install starts with a free Max trial for about 12 days. After that, Cozmo returns to the Free plan unless you subscribe."},
+ {k:["safe","privacy","data","camera","microphone","mic","spy","keylog","track"],a:"Cozmo never uses the camera or microphone and does not log keystrokes or location."},
+ {k:["live","watch","feed","red eye","eye","screen view"],a:"The live view (Pro and Max) lets your paired phone see the child’s screen over your home Wi-Fi."},
+ {k:["limit","hard","block","3 hours","three hours","locked","lock"],a:"Pick a daily limit of up to 3 hours. Once set, it is locked. Only the trusted person’s one-time code can change it."},
+ {k:["urge","type","typing","paragraph","paste"],a:"The urge blocker asks your child to type a fresh 100-word paragraph by hand before opening apps you chose."},
+ {k:["trusted","unlock","code","forgot"],a:"You choose a trusted person and a code at setup. Running 'cozmo unlock YOUR-CODE' as an administrator lets you set a new limit."},
+ {k:["age","child","kid","teen","parental","parent","adult"],a:"Parental presets cover ages 5–9 and 10–17. You can block apps, websites and categories."},
+ {k:["buddy","skin","skins","3d","animation","character","robot","name"],a:"The buddy is a friendly 3D robot. Your child names it and picks a skin: 1 on Free, 5 on Lite, 15 on Pro and all 20 on Max."},
+ {k:["windows","mac","linux","iphone","ios","android","system","requirements"],a:"The child’s device must run Windows 10 or 11. The parent app is for Android and is coming soon."},
+ {k:["install","download","setup","start","set up"],a:"Download the Windows installer, run it as an administrator, accept the Terms and Privacy Notice, then run 'cozmo child-user NAME'."},
+ {k:["activate","license","key","bought","purchase"],a:"After buying, run 'cozmo activate YOUR-LICENSE-KEY' on the child’s PC."},
+ {k:["cancel","refund","money back","billing"],a:"You can cancel any time in the payment provider’s customer portal. For refunds, email support."},
+ {k:["ai","gemini","google","message","bubble"],a:"Short buddy messages are written by Google Gemini from a generic prompt and the buddy’s name."},
+ {k:["uninstall","remove","delete"],a:"As an administrator, run 'cozmo uninstall'. It removes the service and website blocks."},
+ {k:["human","contact","email","support","help","agent","person"],a:"You can email us at the address in the footer and a real person will reply."}
+];
+const log=document.getElementById("log"), botChips=document.getElementById("botChips"), box=document.getElementById("bot");
+function say(t,who){ const d=document.createElement("div"); d.className="max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 "+(who==="me"?"self-end bg-accent text-accent-ink":"self-start bg-bg"); d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+function answer(q){ const s=q.toLowerCase(); let best=null,score=0; KB.forEach(e=>{ const c=e.k.filter(w=>s.includes(w)).length; if(c>score){score=c;best=e;} });
+  return best?best.a:"I’m not sure about that one. Try asking about prices, safety, the live view, setup or the free trial, or email us: "+CFG.contact; }
+function ask(q){ if(!q.trim())return; say(q,"me"); setTimeout(()=>say(answer(q),"bot"),250); }
+[["Prices","price"],["Free trial","trial"],["Is it safe?","safe"],["How do I install?","install"],["Talk to a human",null]].forEach(([t,key])=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=t; b.className="rounded-full border-2 border-line px-3 py-1 text-sm font-bold";
+  b.onclick=()=>{ if(!key){ say(t,"me"); setTimeout(()=>say("Email us at "+CFG.contact+" and a real person will reply.","bot"),250);} else ask(key); };
+  botChips.appendChild(b); });
+function toggleBot(open){ box.classList.toggle("hidden",!open); box.classList.toggle("flex",open); document.getElementById("botBtn").setAttribute("aria-expanded",String(open));
+  if(open){ if(!log.children.length) say("Hi! I’m the Cozmo helper. Ask me about plans, safety, setup or the live view.","bot"); document.getElementById("botIn").focus(); } }
+document.getElementById("botBtn").onclick=()=>toggleBot(box.classList.contains("hidden"));
+document.getElementById("botX").onclick=()=>toggleBot(false);
+document.getElementById("botForm").onsubmit=e=>{ e.preventDefault(); const i=document.getElementById("botIn"); ask(i.value); i.value=""; };
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));   // frame-rate independent smoothing
+const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const lerp = (a, b, t) => a + (b - a) * t;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const M = reduce ? 0 : 1;
+
+const stage = $("stage"), canvas = $("c"), loading = $("loading"), taskbar = $("taskbar");
+const aBubble = $("anchorBubble"), bubble = $("bubble"), bubbleBody = $("bubbleBody"), bubbleTail = $("bubbleTail"), bubbleText = $("bubbleText");
+const aWifi = $("anchorWifi"), wifi = $("wifi"), eyeWrap = $("eyeWrap");
+
+/* ---------- skins (same colors, gravity feel and names as the app) ---------- */
+const SKINS = [["Classic",[120,170,255]],["Mint",[130,230,190]],["Peach",[255,180,150]],["Grape",[170,130,230]],["Sky",[130,210,255]],
+  ["Lemon",[255,230,110]],["Rose",[255,140,180]],["Moonbeam",[210,215,235]],["Jelly",[255,120,200]],["Rock",[140,140,150]],
+  ["Feather",[245,245,255]],["Bubble",[150,230,255]],["Ember",[255,120,60]],["Frost",[190,235,255]],["Neon",[80,255,140]],
+  ["Shadow",[70,70,90]],["Cosmic",[110,80,200]],["Gold",[240,200,60]],["Berry",[200,60,120]],["Cloud",[235,240,250]]];
+
+/* ---------- renderer / scene ---------- */
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); }
+catch (e) { loading.classList.remove("animate-pulse"); loading.textContent = "Your browser can’t show the 3D buddy because WebGL is turned off."; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(2, 3, 3); scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 1.1); rim.position.set(-3, 2, -2); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9db4d8, 0.45));
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+camera.position.set(0, 0.95, 5.6); camera.lookAt(0, 1.2, 0);
+
+const tornado = new THREE.Group(); tornado.visible = false; scene.add(tornado);
+const rings = [];
+for (let i = 0; i < 12; i++) {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 48),
+    new THREE.MeshBasicMaterial({ color: i % 2 ? 0xc9d6ee : 0xeef3fc, transparent: true, opacity: 0.55, depthWrite: false }));
+  m.rotation.x = Math.PI / 2; m.position.y = i * 0.14; m.scale.setScalar(0.07 + i * 0.05); tornado.add(m); rings.push(m);
+}
+function shadowTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(0,0,0,.55)"); r.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+}
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; scene.add(shadow);
+
+const rig = new THREE.Group(); rig.rotation.order = "YXZ"; scene.add(rig);
+
+let maxX = 1.1, W = 1, H = 1;
+function resize() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  maxX = Math.max(.5, 1.5 * camera.aspect - 0.6);   // half the visible width at the buddy, minus a margin
+  const p = new THREE.Vector3(0, 0, 0).project(camera);
+  taskbar.style.top = ((1 - p.y) / 2 * H) + "px";   // the taskbar's top edge is the floor
+}
+new ResizeObserver(resize).observe(stage);
+
+/* ---------- skin + bubble color ---------- */
+const bodyMats = new Set(); let skinIdx = 0;
+function applySkin(i) {
+  skinIdx = i; const [r, g, b] = SKINS[i][1], css = `rgb(${r},${g},${b})`;
+  bubbleBody.style.background = css; bubbleTail.style.background = css;
+  $("skinname").textContent = "Skin: " + SKINS[i][0];
+  const mix = i === 0 ? 0 : 0.7;
+  bodyMats.forEach(m => m.color.setRGB(lerp(1, r / 255, mix), lerp(1, g / 255, mix), lerp(1, b / 255, mix), THREE.SRGBColorSpace));
+  [...$("swatches").children].forEach((x, k) => x.setAttribute("aria-pressed", String(k === i)));
+}
+SKINS.forEach((s, i) => {
+  const b = document.createElement("button"); b.type = "button";
+  b.className = "h-[30px] w-[30px] rounded-full border-[3px] border-panel shadow-[0_0_0_2px_var(--line)] aria-pressed:shadow-[0_0_0_3px_var(--ink)]";
+  b.style.background = `rgb(${s[1].join(",")})`; b.setAttribute("aria-label", "Skin " + s[0]); b.setAttribute("aria-pressed", String(i === 0));
+  b.onclick = () => applySkin(i); $("swatches").appendChild(b);
+});
+
+/* ---------- state ---------- */
+const SCALE = 3.0 / 44.5, BASE_Y = 0.2;
+const V = { x: 0, vx: 0, y: -1.95, vy: 0, yaw: 0, vyaw: 0, roll: 0, pitch: 0 };
+const gz = { x: 0, y: 0 }, ptr = { x: 0, y: 0 };
+const ant = [{ r: 0, rv: 0, p: 0, pv: 0, ph: 0 }, { r: 0, rv: 0, p: 0, pv: 0, ph: 2.1 }];
+const blink = { next: 2.5, t: -1, dbl: false };
+let T = 0, tx = 0, S = { name: "intro", t: 0 }, bubbleHide = 0, sceneReady = false, tornX = 0;
+const LINES = ["Water break?", "You’re doing great!", "Time for a stretch!", "Rest your eyes a bit.", "Proud of you!", "Breathe in, breathe out."];
+
+function say(text, secs = 2.6) {
+  bubbleText.textContent = text; bubble.classList.remove("opacity-0", "scale-90"); bubble.classList.add("opacity-100", "scale-100"); bubbleHide = T + secs;
+}
+function hush() { bubble.classList.add("opacity-0", "scale-90"); bubble.classList.remove("opacity-100", "scale-100"); bubbleHide = 0; }
+function pickTarget() { const m = Math.random() * .45 + .45; tx = V.x > 0 ? -m * maxX : m * maxX; }
+function setState(name) {
+  S = { name, t: 0, flip: false, altAt: 5, chat: 7 + Math.random() * 5, wait: 0 };
+  if (name === "walk") { say("Off I go!", 1.8); pickTarget(); }
+  if (name === "laugh") say("Ha ha ha!", 2.6);
+  if (name === "hello") say("Hi there!", 2.6);
+  if (name === "wifi") { say("Wi‑Fi connected!", 3.2); wifi.classList.add("on"); V.vy += 2.2 * M; }
+  if (name === "surprise") { say("Whoa!", 2); V.vy += 3.2 * M; }
+  if (name === "sad") say("Screen time is up for today.", 4);
+  if (name === "outro") { say("Bye for now!", 1.4); tornX = V.x; rig.userData.sc = 1; }
+  if (name === "intro") { S.jumped = false; }
+}
+function act(name) { if (!sceneReady) return; if (S.name === "intro" || S.name === "outro") return; setState(name); }
+
+const chips = [["Hello", "hello"], ["Walk", "walk"], ["Laugh", "laugh"], ["Wi‑Fi on", "wifi"], ["Surprise", "surprise"], ["Sad", "sad"], ["Intro", "intro"], ["Goodbye", "outro"]];
+chips.forEach(([label, name]) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+  b.className = "rounded-full border-2 border-line bg-panel px-4 py-1.5 font-bold text-ink transition hover:border-accent active:scale-95";
+  b.onclick = () => { if (name === "intro") { if (S.name === "idle" || S.name === "walk") { resetPose(); setState("intro"); } } else act(name); };
+  $("chips").appendChild(b);
+});
+{ const b = document.createElement("button"); b.type = "button"; b.textContent = "Live view";
+  b.className = "rounded-full border-2 border-line bg-panel px-4 py-1.5 font-bold text-ink transition hover:border-accent active:scale-95"; b.setAttribute("aria-pressed", "false");
+  b.onclick = () => { const on = eyeWrap.classList.toggle("opacity-0"); b.setAttribute("aria-pressed", String(!on)); if (!on) say("A parent is watching. The red eye is always on.", 3); };
+  $("chips").appendChild(b); }
+
+stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); ptr.x = clamp(((e.clientX - r.left) / r.width - .5) * 2, -1, 1); ptr.y = clamp(((e.clientY - r.top) / r.height - .5) * 2, -1, 1); });
+stage.addEventListener("pointerleave", () => { ptr.x = 0; ptr.y = 0; });
+stage.addEventListener("click", () => { if (sceneReady && (S.name === "idle" || S.name === "walk")) setState("laugh"); });
+
+/* ---------- model ---------- */
+let model, bones = [], byName = {}, rest = {}, cur = {}, poses = {}, headBone;
+const qP = new THREE.Quaternion(), qM = new THREE.Quaternion(), qD = new THREE.Quaternion(), qX = new THREE.Quaternion(), eul = new THREE.Euler();
+const poseOf = k => { const n = Object.keys(poses).find(x => x.toLowerCase().includes(k)); return poses[n || Object.keys(poses)[0]]; };
+
+function resetPose() { Object.assign(V, { x: 0, vx: 0, y: -1.95, vy: 0, yaw: 0, vyaw: 0, roll: 0, pitch: 0 }); rig.visible = true; rig.position.z = 0; rig.userData.sc = 1; tornado.visible = false; }
+
+async function load() {
+  // Keep this path in sync with the exact uploaded filename; relative URLs also work under GitHub Pages project paths.
+  const modelPath = "./poddy_m1_-_stylized_floating_robot_-_posed.glb";
+  const res = await fetch(modelPath); if (!res.ok) throw new Error(modelPath + " " + res.status);
+  const buf = await res.arrayBuffer();
+  const gltf = await new Promise((ok, bad) => new GLTFLoader().parse(buf, "", ok, bad));
+  model = gltf.scene; model.scale.setScalar(SCALE); model.position.set(0, -1.03 * SCALE, 3.8 * SCALE); rig.add(model);
+  let skinned = null;
+  model.traverse(o => {
+    if (o.isSkinnedMesh) { o.frustumCulled = false; skinned = skinned || o; }
+    if (o.isMesh) [].concat(o.material).forEach(m => { if (m.name === "body") bodyMats.add(m); });
+  });
+  bones = skinned.skeleton.bones; bones.forEach(b => { byName[b.name] = b; rest[b.name] = { q: b.quaternion.clone(), p: b.position.clone(), s: b.scale.clone() }; });
+  headBone = byName["head01_02"];
+  for (const clip of gltf.animations) {                      // the artist's single-frame poses become blend targets
+    const P = {};
+    for (const tr of clip.tracks) {
+      const i = tr.name.lastIndexOf("."), node = tr.name.slice(0, i), prop = tr.name.slice(i + 1);
+      if (!byName[node]) continue;
+      (P[node] = P[node] || {})[prop] = prop === "quaternion" ? new THREE.Quaternion().fromArray(tr.values, 0) : new THREE.Vector3().fromArray(tr.values, 0);
+    }
+    poses[clip.name] = P;
+  }
+  const start = poseOf("presentation");
+  bones.forEach(b => { const n = b.name; cur[n] = { q: (start[n] && start[n].quaternion || rest[n].q).clone(), p: (start[n] && start[n].position || rest[n].p).clone() }; });
+  applySkin(0);
+}
+
+/* rotate a bone by a delta expressed in the model's own axes (X right, Y up, Z forward) */
+function delta(bone, ex, ey, ez) {
+  if (!ex && !ey && !ez) return;
+  bone.parent.getWorldQuaternion(qP); model.getWorldQuaternion(qM);
+  qP.premultiply(qM.invert());
+  qD.setFromEuler(eul.set(ex, ey, ez, "XYZ"));
+  qX.copy(qP).invert().multiply(qD).multiply(qP);
+  bone.quaternion.premultiply(qX);
+}
+
+const POSE_FOR = { idle: "presentation", walk: "presentation", laugh: "omfg", hello: "hello", wifi: "welcome", surprise: "omfg", sad: "sad", outro: "omfg", intro: "presentation" };
+const tmpV = new THREE.Vector3();
+
+function frame(dt) {
+  T += dt; S.t += dt;
+  const st = S.name, t = S.t;
+  let yT = BASE_Y, kY = 55, cY = 7.5, xT = V.x, yawT = ptr.x * .25 * M, rollT = 0, pitchT = 0, bobAmp = .03 * M, poseRate = 5;
+  let swing = 0, flap = 0, wave = 0, hPitch = 0, hYaw = 0, hRoll = 0, agit = 0, eyeS = 1, poseKey = POSE_FOR[st] || "presentation";
+
+  if (st === "idle") {
+    if (t > S.altAt) { S.flip = !S.flip; S.altAt = t + 6 + Math.random() * 4; }
+    poseKey = S.flip ? "flipped" : "presentation";
+    if (M && t > S.chat) { say(LINES[Math.floor(Math.random() * LINES.length)], 2.8); S.chat = t + 10 + Math.random() * 8; }
+  } else if (st === "walk") {
+    poseRate = 6; bobAmp = .05 * M;
+    if (Math.abs(tx - V.x) < .08 && Math.abs(V.vx) < .2) { if (!S.wait) S.wait = t + .9 + Math.random() * .8; else if (t > S.wait) { pickTarget(); S.wait = 0; } }
+    xT = M ? tx : 0; swing = clamp(Math.abs(V.vx) / 1.1, 0, 1) * M;
+    yawT = clamp(V.vx * .55, -.7, .7) * M; rollT = -V.vx * .16; pitchT = clamp(Math.abs(V.vx) * .06, 0, .12);
+    if (t > 9) setState("idle");
+  } else if (st === "laugh") {
+    const f = clamp((2.8 - t) / .5, 0, 1); poseRate = 9;
+    yT += Math.abs(Math.sin(t * Math.PI * 3.2)) * .14 * f * M; rollT = Math.sin(t * 22) * .05 * f * M;
+    hPitch = -.3 * f; hRoll = Math.sin(t * 16) * .1 * f * M; flap = Math.sin(t * 14) * .2 * f * M; agit = f;
+    if (t > 2.8) setState("idle");
+  } else if (st === "hello") {
+    poseRate = 8; wave = Math.sin(t * Math.PI * 2 * 2.6) * clamp(t * 3, 0, 1) * clamp((2.8 - t) * 3, 0, 1) * M;
+    hRoll = .08 * Math.sin(t * 3) * M; yawT = 0;
+    if (t > 2.8) setState("idle");
+  } else if (st === "wifi") {
+    poseRate = 7; hPitch = Math.sin(t * 8) * .08 * M; agit = 1 * M; eyeS = 1 + .18 * Math.max(0, Math.sin(t * 6)) * M; yawT = 0;
+    if (t > 3.2) { wifi.classList.remove("on"); setState("idle"); }
+  } else if (st === "surprise") {
+    poseRate = 14; eyeS = 1.35; hPitch = -.12; yawT = 0;
+    if (t > 1.9) setState("idle");
+  } else if (st === "sad") {
+    poseRate = 3.5; yT = BASE_Y - .08; bobAmp = .012 * M; hRoll = Math.sin(t * 1.2) * .05 * M; yawT = 0;
+    if (t > 4.8) setState("idle");
+  } else if (st === "intro") {
+    cY = 13; kY = 50; yawT = 0; poseRate = 7;
+    if (!M) { V.y = BASE_Y; setState("idle"); }
+    else if (t < .6) yT = -1.95;
+    else if (t < 1.5) yT = -1.18;
+    else if (t < 2.5) { yT = -1.18; hYaw = Math.sin((t - 1.5) * Math.PI * 2 * .9) * .55; }
+    else { yT = BASE_Y; cY = 7.5; kY = 55; poseKey = "welcome"; if (!S.jumped) { S.jumped = true; V.vy += 3.1; say("Hi! I’m your buddy.", 2.8); } }
+    if (t > 4) setState("idle");
+  } else if (st === "outro") {
+    poseRate = 8; const u = clamp((t - 1) / 1.5, 0, 1), e = ease(u);
+    tornado.visible = t > .5 && t < 3.6; tornado.position.set(tornX, 0, 0);
+    const grow = ease(clamp((t - .5) / .7, 0, 1)) * (1 - ease(clamp((t - 2.7) / .7, 0, 1)));
+    tornado.scale.set(grow, grow, grow);
+    rings.forEach((r, i) => { const w = T * (5 + i * .5) * (i % 2 ? 1 : -1); r.rotation.x = Math.PI / 2 + Math.sin(w) * .16; r.rotation.y = Math.cos(w) * .16; r.position.x = Math.sin(T * 3 + i) * .2; });
+    if (t < 1) { yT = BASE_Y + Math.abs(Math.sin(t * 9)) * .05; }
+    else if (t < 2.55) {
+      const a = e * Math.PI * 6, rad = lerp(.55, .02, e);
+      V.x = tornX + Math.cos(a) * rad; V.vx = 0; rig.position.z = Math.sin(a) * rad; V.y = lerp(BASE_Y, 1.15, e); V.vy = 0; yT = V.y;
+      V.yaw = a * 1.6; V.vyaw = 0; yawT = V.yaw; rollT = .45 * (1 - e); xT = V.x;
+    } else if (rig.visible) { rig.visible = false; }
+    if (t < 2.55) rig.userData.sc = lerp(1, .12, e);
+    if (t > 4.4) { resetPose(); setState("intro"); }
+  }
+
+  /* --- body physics: critically damped x, springy y, softly damped yaw / lean --- */
+  if (st !== "outro" || t < 1) { V.vx += ((xT - V.x) * 18 - V.vx * 9) * dt; V.x += V.vx * dt; }
+  V.vy += ((yT - V.y) * kY - V.vy * cY) * dt; V.y += V.vy * dt;
+  V.vyaw += ((yawT - V.yaw) * 30 - V.vyaw * 10) * dt; V.yaw += V.vyaw * dt;
+  V.roll = damp(V.roll, rollT, 9, dt); V.pitch = damp(V.pitch, pitchT, 7, dt);
+  gz.x = damp(gz.x, ptr.x * M, 6, dt); gz.y = damp(gz.y, ptr.y * M, 6, dt);
+
+  const bob = Math.sin(T * 1.9) * bobAmp;
+  const sy = 1 + clamp(V.vy * .045, -.12, .14), sxz = 1 / Math.sqrt(sy), br = 1 + Math.sin(T * 1.7) * .006 * M;
+  const sc = (st === "outro" && rig.userData.sc) ? rig.userData.sc : 1;
+  rig.position.set(V.x, V.y + bob, st === "outro" ? rig.position.z : 0);
+  rig.rotation.set(V.pitch, V.yaw, V.roll);
+  rig.scale.set(sxz * br * sc, sy * br * sc, sxz * br * sc);
+  const hover = clamp(V.y + bob, 0, 1.5);
+  shadow.position.x = V.x; shadow.scale.setScalar(1.15 * (1 - hover * .22) * clamp(sc, .2, 1));
+  shadow.material.opacity = clamp(1 - hover * .55, 0, 1) * (st === "outro" && !rig.visible ? 0 : 1) * (V.y < -.3 ? 0 : 1);
+
+  /* --- antenna springs (follow-through) --- */
+  const dtS = Math.min(dt, 1 / 30);
+  ant.forEach(a => {
+    const tr = clamp(V.vx * .35, -.5, .5) + (Math.sin(T * 1.6 + a.ph) * .06 + Math.sin(T * 17 + a.ph) * .28 * agit) * M;
+    const tp = clamp(-V.vy * .12, -.4, .4) + Math.sin(T * 1.2 + a.ph) * .04 * M;
+    a.rv += (-90 * (a.r - tr) - 6 * a.rv) * dtS; a.r += a.rv * dtS;
+    a.pv += (-90 * (a.p - tp) - 6 * a.pv) * dtS; a.p += a.pv * dtS;
+  });
+
+  /* --- blinking --- */
+  blink.next -= dt; let bl = 1;
+  if (blink.next <= 0 && blink.t < 0) { blink.t = 0; }
+  if (blink.t >= 0) { blink.t += dt / .16; bl = 1 - Math.sin(Math.min(blink.t, 1) * Math.PI) * .9;
+    if (blink.t >= 1) { blink.t = -1; if (!blink.dbl && Math.random() < .25) { blink.dbl = true; blink.next = .12; } else { blink.dbl = false; blink.next = 2.4 + Math.random() * 3; } } }
+
+  /* --- bones: ease toward the pose, then layer motion on top --- */
+  const P = poseOf(poseKey), k = 1 - Math.exp(-poseRate * dt);
+  const sw = Math.sin(T * Math.PI * 2 * 1.1) * .55 * swing;
+  for (const b of bones) {
+    const n = b.name, c = cur[n], p = P[n] || {};
+    c.q.slerp(p.quaternion || rest[n].q, k); c.p.lerp(p.position || rest[n].p, k);
+    b.quaternion.copy(c.q); b.position.copy(c.p); b.scale.copy(rest[n].s);
+    if (n === "head01_02") delta(b, hPitch + gz.y * .18 + Math.sin(T * 1.1) * .02 * M, hYaw + gz.x * .4, hRoll + Math.sin(T * .9) * .02 * M);
+    else if (n === "arm_l_01_07") delta(b, sw, 0, flap + Math.sin(T * 1.3) * .05 * M);
+    else if (n === "arm_r_01_08") delta(b, -sw, 0, -flap + wave * .5 + Math.sin(T * 1.3 + 1) * .05 * M);
+    else if (n === "antenna_l_01_04") delta(b, ant[0].p, 0, ant[0].r);
+    else if (n === "antenna_r_01_06") delta(b, ant[1].p, 0, ant[1].r);
+    else if (n === "eye_l_01_03" || n === "eye_r_01_05") b.scale.set(eyeS * bl, eyeS, eyeS);
+  }
+
+  /* --- overlays follow the head --- */
+  rig.updateMatrixWorld(true);
+  headBone.getWorldPosition(tmpV); tmpV.y += .3; tmpV.project(camera);
+  let bx = (tmpV.x * .5 + .5) * W; const by = (-tmpV.y * .5 + .5) * H;
+  const half = bubble.offsetWidth / 2 + 8; bx = clamp(bx, half, W - half);
+  aBubble.style.transform = `translate3d(${bx.toFixed(1)}px,${Math.max(by - 6, 44).toFixed(1)}px,0) translate(-50%,-100%)`;
+  aWifi.style.transform = `translate3d(${((tmpV.x * .5 + .5) * W - 30).toFixed(1)}px,${Math.max(by - 62, 4).toFixed(1)}px,0)`;
+  if (bubbleHide && T > bubbleHide) hush();
+
+  renderer.render(scene, camera);
+}
+
+/* ---------- loop: pauses when off-screen or in a background tab ---------- */
+let visible = true, tabOn = !document.hidden, raf = 0, last = 0;
+function loop(now) { raf = 0; if (!(visible && tabOn)) return; const dt = Math.min((now - last) / 1000, 1 / 30); last = now; frame(dt); raf = requestAnimationFrame(loop); }
+function kick() { if (!raf && visible && tabOn && sceneReady) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(stage);
+document.addEventListener("visibilitychange", () => { tabOn = !document.hidden; kick(); });
+
+resize();
+load().then(() => {
+  loading.remove(); sceneReady = true; resize();
+  if (!M) { V.y = BASE_Y; setState("idle"); } else setState("intro");
+  kick();
+}).catch(err => {
+  console.error(err); loading.classList.remove("animate-pulse");
+  loading.textContent = "The 3D buddy didn’t load. Check that the GLB model file is alongside index.html and open the site from a web address (not a file on your phone).";
+});
+</script>
+</body>
+</html>
