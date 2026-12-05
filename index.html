@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Cozmo: screen-time limits that stay put, with a buddy that makes it lighter</title>
 <meta name="description" content="Cozmo is a Windows app for parents: locked screen-time limits, an urge blocker, parental controls, and a friendly 3D desktop buddy.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='40' fill='%2378aaff'/%3E%3Ccircle cx='36' cy='48' r='6'/%3E%3Ccircle cx='64' cy='48' r='6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='40' fill='%2378aaff'/%3E%3Ccircle cx='36' cy='48' r='6'/%3E%[...]
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
   <div class="grid items-center gap-9 pb-10 pt-12 lg:grid-cols-[1fr_1.1fr]">
     <div>
       <h1 class="mb-4 font-display text-[clamp(2.4rem,7vw,4.2rem)] font-extrabold leading-[1.05]">Limits that stay put. A buddy that makes it lighter.</h1>
-      <p class="mb-4 max-w-[62ch] text-xl">Cozmo is a Windows app for parents. Set a daily screen-time limit once and it stays locked. Block apps and adult sites. Give your child a friendly 3D buddy instead of a nagging pop-up.</p>
+      <p class="mb-4 max-w-[62ch] text-xl">Cozmo is a Windows app for parents. Set a daily screen-time limit once and it stays locked. Block apps and adult sites. Give your child a friendly 3D buddy.</p>
       <div class="mt-5 flex flex-wrap gap-3">
         <a class="rounded-full bg-accent px-6 py-3 font-bold text-accent-ink no-underline" href="#download">Download for Windows</a>
         <a class="rounded-full border-2 border-line px-6 py-3 font-bold text-ink no-underline" href="#plans">See plans</a>
@@ -72,7 +72,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
     </div>
 
     <div>
-      <div id="stage" class="relative h-[390px] touch-pan-y select-none overflow-hidden rounded-[28px] border-2 border-line bg-[radial-gradient(120%_90%_at_50%_30%,var(--stage1),var(--stage2))] shadow-[0_14px_40px_var(--shadow)] sm:h-[470px]">
+      <div id="stage" class="relative h-[390px] touch-pan-y select-none overflow-hidden rounded-[28px] border-2 border-line bg-[radial-gradient(120%_90%_at_50%_30%,var(--stage1),var(--stage2))]">
         <canvas id="c" class="block h-full w-full" role="img" aria-label="Interactive 3D buddy robot. Use the buttons below to make it move."></canvas>
 
         <div id="anchorWifi" class="pointer-events-none absolute left-0 top-0 will-change-transform">
@@ -94,7 +94,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
           <span class="h-4 w-4 rounded-[4px]" style="background:#78aaff"></span>
           <span class="h-4 w-4 rounded-[4px] bg-white/30"></span><span class="h-4 w-4 rounded-[4px] bg-white/30"></span><span class="h-4 w-4 rounded-[4px] bg-white/30"></span>
           <span class="ml-auto flex items-center gap-3 text-xs font-bold text-white/80">
-            <span id="eyeWrap" class="flex items-center gap-1.5 opacity-0 transition-opacity duration-300"><span class="inline-block h-3.5 w-3.5 rounded-full bg-[radial-gradient(circle_at_50%_50%,#111_0_22%,#ff3b3b_26%)] [animation:eyePulse_1.6s_ease-in-out_infinite]"></span>Live view on</span>
+            <span id="eyeWrap" class="flex items-center gap-1.5 opacity-0 transition-opacity duration-300"><span class="inline-block h-3.5 w-3.5 rounded-full bg-[radial-gradient(circle_at_50%_50%,#ff2020_0_30%,#850000_32%_100%)]" style="animation:eyePulse 1.2s ease-in-out infinite"></span>LIVE</span>
             <span>Wi‑Fi</span><span>9:41</span>
           </span>
         </div>
@@ -119,23 +119,23 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <section id="features" class="py-16"><div class="mx-auto max-w-5xl px-5">
   <h2 class="mb-6 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">What Cozmo does</h2>
   <div class="grid gap-x-11 gap-y-8 md:grid-cols-2">
-    <div class="border-l-8 border-blue pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Hard screen-time blocker</h3><p>Pick a daily limit of up to 3 hours. Once it is set, it is locked. Only a trusted person’s one-time code can change it. At the limit, the child’s account is signed out.</p></div>
-    <div class="border-l-8 border-peach pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Urge blocker</h3><p>Before opening an app you chose, your child types a fresh 100-word paragraph by hand. Pasting is disabled. Success gives a 15-minute pass.</p></div>
-    <div class="border-l-8 border-mint pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Parental controls</h3><p>Presets for ages 5–9 and 10–17. Block apps, websites and categories. Adult sites are always blocked. You get an alert when a limit is reached or a blocked area is tried.</p></div>
-    <div class="border-l-8 border-lemon pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Live screen view <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold text-[#3a2f00]" data-soon="live">Coming soon</span></h3><p>Watch your child’s screen from your phone over your home Wi-Fi. Pair with a code shown on the child’s PC. A glowing red eye shows on their screen whenever someone is watching.</p></div>
-    <div class="border-l-8 border-blue pl-4"><h3 class="mb-1 font-display text-xl font-semibold">A 3D desktop buddy <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold text-[#3a2f00]" data-soon="buddy">Coming soon</span></h3><p>Your child names the buddy and picks a skin. It floats, glides, laughs, waves and reacts when Wi-Fi turns on. A chat bubble in the skin’s color shares short, kind messages. Try it above.</p></div>
-    <div class="border-l-8 border-mint pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Android parent app <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold text-[#3a2f00]" data-soon="android">Coming soon</span></h3><p>Find your child’s PC on Wi-Fi, see blocked attempts, screen time and app usage, and watch the live view.</p></div>
-    <div class="border-l-8 border-peach pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Entertaining Live</h3><p>When your child watches a film in a desktop player, the buddy settles in and enjoys it too.</p></div>
-    <div class="border-l-8 border-lemon pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Built to resist tampering</h3><p>Cozmo runs as a protected Windows service that restarts itself. Standard accounts cannot stop it or change its settings.</p></div>
+    <div class="border-l-8 border-blue pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Hard screen-time blocker</h3><p>Pick a daily limit of up to 3 hours. Once it is set, it is locked.</p></div>
+    <div class="border-l-8 border-peach pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Urge blocker</h3><p>Before opening an app you chose, your child types a fresh 100-word paragraph.</p></div>
+    <div class="border-l-8 border-mint pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Parental controls</h3><p>Presets for ages 5–9 and 10–17. Block apps, websites and categories.</p></div>
+    <div class="border-l-8 border-lemon pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Live screen view <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p>See your child's screen over Wi-Fi.</p></div>
+    <div class="border-l-8 border-blue pl-4"><h3 class="mb-1 font-display text-xl font-semibold">A 3D desktop buddy <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p>A friendly buddy makes screen breaks lighter.</p></div>
+    <div class="border-l-8 border-mint pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Android parent app <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p>Manage your child's plan from Android.</p></div>
+    <div class="border-l-8 border-peach pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Entertaining Live</h3><p>When your child watches a film in a desktop player, the buddy settles in.</p></div>
+    <div class="border-l-8 border-lemon pl-4"><h3 class="mb-1 font-display text-xl font-semibold">Built to resist tampering</h3><p>Cozmo runs as a protected Windows service that restarts itself.</p></div>
   </div>
 </div></section>
 
 <section class="py-16"><div class="mx-auto max-w-5xl px-5">
   <h2 class="mb-6 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Set up in three steps</h2>
   <ol class="grid list-none gap-5 p-0 md:grid-cols-3">
-    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">1</span><h3 class="mb-1 font-display text-xl font-semibold">Install as a parent</h3><p>Run the installer as an administrator and accept the Terms and Privacy Notice on behalf of your child.</p></li>
-    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">2</span><h3 class="mb-1 font-display text-xl font-semibold">Choose the child account</h3><p>Pick the Windows account to protect, set an age preset, a daily limit and your trusted-person code.</p></li>
-    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">3</span><h3 class="mb-1 font-display text-xl font-semibold">Pair your phone</h3><p>Enter the family code in the parent app. Pairing the live view needs a code shown on the child’s screen.</p></li>
+    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">1</span><h3 class="font-display text-xl font-semibold">Install</h3><p>Download and install Cozmo.</p></li>
+    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">2</span><h3 class="font-display text-xl font-semibold">Set limits</h3><p>Choose your child's daily screen-time limit.</p></li>
+    <li class="rounded-[18px] border border-line bg-panel p-5"><span class="mb-2.5 grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-bg">3</span><h3 class="font-display text-xl font-semibold">Take a break</h3><p>Let Cozmo help keep things on track.</p></li>
   </ol>
 </div></section>
 
@@ -165,40 +165,40 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <section id="download" class="py-16"><div class="mx-auto max-w-5xl px-5">
   <h2 class="mb-6 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Download</h2>
   <div class="grid gap-5 md:grid-cols-2">
-    <div class="rounded-[18px] border-2 border-line bg-panel p-6"><h3 class="mb-1 font-display text-xl font-semibold">Cozmo for Windows</h3><p class="mb-4 text-muted">Windows 10 and 11. Install on the child’s PC as an administrator.</p><a id="dlWin" href="#" class="btn inline-block rounded-full bg-accent px-6 py-3 font-bold text-accent-ink no-underline">Download .exe</a></div>
-    <div class="rounded-[18px] border-2 border-line bg-panel p-6"><h3 class="mb-1 font-display text-xl font-semibold">Cozmo Parent for Android <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold text-[#3a2f00]" data-soon="android">Coming soon</span></h3><p class="mb-4 text-muted">For your phone. Scan for your child’s PC, see alerts and screen time.</p><a id="dlAnd" href="#" class="btn inline-block rounded-full bg-accent px-6 py-3 font-bold text-accent-ink no-underline">Get the app</a></div>
+    <div class="rounded-[18px] border-2 border-line bg-panel p-6"><h3 class="mb-1 font-display text-xl font-semibold">Cozmo for Windows</h3><p class="mb-4 text-muted">Windows 10 and 11. Install on your child's PC.</p><a id="dlWin" class="rounded-full bg-accent px-5 py-2.5 font-bold text-accent-ink no-underline">Download</a></div>
+    <div class="rounded-[18px] border-2 border-line bg-panel p-6"><h3 class="mb-1 font-display text-xl font-semibold">Cozmo Parent for Android <span class="soon ml-2 inline-block rounded-full bg-lemon px-2.5 text-xs font-bold">Coming soon</span></h3><p class="mb-4 text-muted">Manage Cozmo from your Android device.</p><a id="dlAnd" class="rounded-full bg-accent px-5 py-2.5 font-bold text-accent-ink no-underline">Download</a></div>
   </div>
   <p class="mt-5 text-muted">Already bought a plan? Run <code class="rounded bg-panel px-1.5">cozmo activate YOUR-LICENSE-KEY</code> on the child’s PC.</p>
 </div></section>
 
 <section id="faq" class="py-16"><div class="mx-auto max-w-5xl px-5">
   <h2 class="mb-4 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Questions</h2>
-  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Can my child turn it off?</summary><p class="mt-2.5 max-w-[62ch]">Not from a standard Windows account. Cozmo runs as a protected service and its settings are read-only for standard users. Only a parent signed in as an administrator, or the trusted person’s code, can change the limit.</p></details>
-  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">What does the live view show, and who sees it?</summary><p class="mt-2.5 max-w-[62ch]">Only your paired phone, over your home Wi-Fi. Pictures are not stored and not sent to the internet. A glowing red eye is always shown on the child’s screen while someone is watching.</p></details>
-  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Does Cozmo use the camera or microphone?</summary><p class="mt-2.5 max-w-[62ch]">No. It also does not log keystrokes or track location.</p></details>
-  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Does it work on Mac, Linux or iPhone?</summary><p class="mt-2.5 max-w-[62ch]">No. The child’s device must be Windows. The parent app is for Android.</p></details>
-  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">What data does the AI see?</summary><p class="mt-2.5 max-w-[62ch]">Only a generic prompt and the buddy’s name, used for short messages and typing paragraphs. No screen content, no usage data.</p></details>
-  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">How do I cancel?</summary><p class="mt-2.5 max-w-[62ch]">Cancel any time in the payment provider’s customer portal. You keep your plan until the period ends, then Cozmo returns to Free.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Can my child turn it off?</summary><p class="mt-2.5 max-w-[62ch]">Not from a standard Windows account.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">What does the live view show, and who sees it?</summary><p class="mt-2.5 max-w-[62ch]">Only your paired parent device can see the live view.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Does Cozmo use the camera or microphone?</summary><p class="mt-2.5 max-w-[62ch]">No. It also does not log keystrokes or location.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">Does it work on Mac, Linux or iPhone?</summary><p class="mt-2.5 max-w-[62ch]">No. The child’s device must run Windows 10 or 11.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">What data does the AI see?</summary><p class="mt-2.5 max-w-[62ch]">Only a generic prompt and the buddy’s name.</p></details>
+  <details class="border-b border-line py-3.5"><summary class="cursor-pointer text-[1.08rem] font-bold">How do I cancel?</summary><p class="mt-2.5 max-w-[62ch]">Cancel any time in the payment provider’s customer portal.</p></details>
 </div></section>
 
 <section class="py-16"><div class="mx-auto max-w-5xl px-5">
   <h2 class="mb-4 font-display text-[clamp(1.8rem,4.5vw,2.6rem)] font-extrabold leading-tight">Privacy and terms in short</h2>
-  <p class="max-w-[62ch]">Cozmo is for parents and legal guardians. You may install it only on a device you own or administer, to supervise a child you are responsible for, or an adult who has agreed. Cozmo collects screen-time totals, blocked-attempt alerts and app usage to show you. Payments are handled by our payment provider; we never see card numbers. The full Terms of Service and Privacy Notice are included with the app. Run <code class="rounded bg-panel px-1.5">cozmo legal</code> to read them.</p>
+  <p class="max-w-[62ch]">Cozmo is for parents and legal guardians. You may install it only on a device you own or administer, to supervise a child you are responsible for, or an adult who has agreed.</p>
 </div></section>
 </main>
 
 <footer class="border-t border-line pb-24 pt-9 text-muted"><div class="mx-auto max-w-5xl space-y-3 px-5">
   <p>© <span id="yr"></span> Cozmo. Windows is a trademark of Microsoft; Cozmo is not affiliated with Microsoft.</p>
   <p>Questions? <a id="mail" href="#" class="text-accent underline">Email support</a></p>
-  <p class="text-sm">3D model “Poddy M1 – Stylized Floating Robot – Posed” by <a class="text-accent underline" href="https://sketchfab.com/Exmoorbeast" target="_blank" rel="noopener">Exmoor beast</a>, licensed under <a class="text-accent underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a class="text-accent underline" href="https://sketchfab.com/3d-models/poddy-m1-stylized-floating-robot-posed-6b5b90dc52ae4933a103d0a71777ecbd" target="_blank" rel="noopener">source</a>). Changes: textures resized and compressed, procedural animation added.</p>
+  <p class="text-sm">3D model “Poddy M1 – Stylized Floating Robot – Posed” by <a class="text-accent underline" href="https://sketchfab.com/Exmoorbeast" target="_blank" rel="noopener">Exmoorbeast</a>.</p>
 </div></footer>
 
-<button id="botBtn" aria-expanded="false" aria-controls="bot" class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-full bg-ink py-2.5 pl-3 pr-5 font-bold text-bg shadow-[0_10px_30px_var(--shadow)]"><i class="inline-block h-7 w-7 rounded-full bg-blue"></i>Help</button>
-<div id="bot" role="dialog" aria-label="Cozmo help chat" class="fixed bottom-[76px] right-4 z-40 hidden h-[min(520px,calc(100vh-110px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-[22px] border-2 border-line bg-panel shadow-[0_18px_50px_var(--shadow)]">
+<button id="botBtn" aria-expanded="false" aria-controls="bot" class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-full bg-ink py-2.5 pl-3 pr-5 font-bold text-bg shadow-lg">Help</button>
+<div id="bot" role="dialog" aria-label="Cozmo help chat" class="fixed bottom-[76px] right-4 z-40 hidden h-[min(520px,calc(100vh-110px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-xl">
   <div class="flex items-center justify-between bg-blue px-4 py-3.5 font-display text-lg font-extrabold text-[#10203f]">Cozmo Help <button id="botX" aria-label="Close chat" class="text-2xl leading-none">×</button></div>
   <div id="log" aria-live="polite" class="flex flex-1 flex-col gap-2.5 overflow-y-auto p-3.5"></div>
   <div class="flex flex-wrap gap-1.5 px-3.5 pb-2" id="botChips"></div>
-  <form id="botForm" class="flex gap-2 border-t border-line p-2.5"><input id="botIn" type="text" placeholder="Ask about plans, safety, setup…" aria-label="Your question" autocomplete="off" class="min-w-0 flex-1 rounded-full border-2 border-line bg-bg px-4 py-2.5 text-ink"><button class="rounded-full bg-accent px-5 py-2.5 font-bold text-accent-ink" type="submit">Send</button></form>
+  <form id="botForm" class="flex gap-2 border-t border-line p-2.5"><input id="botIn" type="text" placeholder="Ask about plans, safety, setup…" aria-label="Your question" autocomplete="off" class="min-w-0 flex-1 rounded-lg border border-line bg-bg px-3"><button class="rounded-lg bg-accent px-4 font-bold text-accent-ink">Send</button></form>
 </div>
 
 <script>
@@ -211,9 +211,9 @@ const CFG = {
   soon: ["live", "buddy", "android"]   // remove a word when that feature ships
 };
 const PLANS = [
- {id:"free",name:"Free",m:0,y:0,c:"var(--grey)",blurb:"Core protection, free forever.",items:["Hard screen-time blocker","Urge blocker","Basic parental controls","Basic buddy animations","1 buddy skin","Limited Entertaining Live"]},
+ {id:"free",name:"Free",m:0,y:0,c:"var(--grey)",blurb:"Core protection, free forever.",items:["Hard screen-time blocker","Urge blocker","Basic parental controls","Basic buddy animations","1 buddy skin"]},
  {id:"lite",name:"Lite",m:2.99,y:29.90,c:"var(--mint)",blurb:"More buddy, more fun.",items:["Everything in Free","Full Entertaining Live","5 buddy skins"]},
- {id:"pro",name:"Pro",m:5.99,y:59.90,c:"var(--blue)",pop:true,blurb:"Full parental toolkit.",items:["Everything in Lite","Full parental controls","Live screen view over Wi-Fi","Live animated widgets","15 buddy skins"]},
+ {id:"pro",name:"Pro",m:5.99,y:59.90,c:"var(--blue)",pop:true,blurb:"Full parental toolkit.",items:["Everything in Lite","Full parental controls","Live screen view over Wi-Fi","Live animated widgets"]},
  {id:"max",name:"Max",m:8.99,y:89.90,c:"var(--peach)",blurb:"Everything, all skins.",items:["Everything in Pro","All 20 buddy skins, plus new ones"]}
 ];
 document.querySelectorAll("[data-soon]").forEach(b=>{ if(!CFG.soon.includes(b.dataset.soon)) b.remove(); });
@@ -232,7 +232,7 @@ function renderPlans(){
     const per=p.m===0?"forever":(yearly?"per year":"per month");
     const save=p.m===0?"":(yearly?"You save $"+(p.m*12-p.y).toFixed(2)+" a year":"or $"+p.y.toFixed(2)+" a year");
     const link=p.m===0?CFG.windows:CFG.checkout[p.id+"_"+(yearly?"yearly":"monthly")];
-    d.innerHTML='<div class="h-3" style="background:'+p.c+'"></div><div class="flex flex-1 flex-col p-5"><h3 class="mb-1 font-display text-xl font-semibold">'+p.name+(p.pop?'<span class="ml-2 rounded-full bg-lemon px-2.5 align-middle text-xs font-bold text-[#3a2f00]">Most popular</span>':'')+'</h3><div class="font-display text-[2.4rem] font-extrabold leading-none">'+price+' <small class="font-body text-base font-normal text-muted">'+per+'</small></div><div class="min-h-[1.6em] text-[.92rem] text-muted">'+save+'</div><p class="mb-0 text-muted">'+p.blurb+'</p><ul class="my-3 flex-1 list-disc pl-5">'+p.items.map(i=>'<li class="mb-1.5">'+i+'</li>').join("")+'</ul></div>';
+    d.innerHTML='<div class="h-3" style="background:'+p.c+'"></div><div class="flex flex-1 flex-col p-5"><h3 class="mb-1 font-display text-xl font-semibold">'+p.name+'</h3><p>'+price+' <span>'+per+'</span></p><p>'+save+'</p><p>'+p.blurb+'</p><ul>'+p.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
     const a=document.createElement("a"); a.className="btn mx-5 mb-5 rounded-full bg-accent px-6 py-3 text-center font-bold text-accent-ink no-underline";
     a.textContent=p.m===0?"Download free":"Choose "+p.name;
     if(link){a.href=link;} else {a.setAttribute("aria-disabled","true"); a.textContent="Coming soon";}
@@ -245,25 +245,25 @@ renderPlans();
 
 /* help bot: answers from a built-in FAQ (works offline, nothing is sent anywhere) */
 const KB=[
- {k:["price","cost","how much","pay","plan","plans","subscription"],a:"Free is $0. Lite is $2.99 a month or $29.90 a year. Pro is $5.99 a month or $59.90 a year. Max is $8.99 a month or $89.90 a year. Yearly billing is 10 months for the price of 12."},
+ {k:["price","cost","how much","pay","plan","plans","subscription"],a:"Free is $0. Lite is $2.99 a month or $29.90 a year. Pro is $5.99 a month or $59.90 a year. Max is $8.99 a month or $89.90 a year."},
  {k:["trial","try","free trial"],a:"Every new install starts with a free Max trial for about 12 days. After that, Cozmo returns to the Free plan unless you subscribe."},
- {k:["safe","privacy","data","camera","microphone","mic","spy","keylog","track"],a:"Cozmo never uses the camera or microphone and does not log keystrokes or location. It collects screen-time totals, blocked-attempt alerts and app usage for the parent. The live view stays on your home Wi-Fi and is not stored."},
- {k:["live","watch","feed","red eye","eye","screen view"],a:"The live view (Pro and Max) lets your paired phone see the child’s screen over your home Wi-Fi. You pair with a code shown on the child’s PC, and a glowing red eye shows on their screen whenever someone is watching. It is coming soon."},
- {k:["limit","hard","block","3 hours","three hours","locked","lock"],a:"Pick a daily limit of up to 3 hours. Once set, it is locked. Only the trusted person’s one-time code can change it. At the limit the child’s account is signed out."},
- {k:["urge","type","typing","paragraph","paste"],a:"The urge blocker asks your child to type a fresh 100-word paragraph by hand before opening apps you chose. Pasting is disabled. Success gives a 15-minute pass."},
- {k:["trusted","unlock","code","forgot"],a:"You choose a trusted person and a code at setup. Running 'cozmo unlock YOUR-CODE' as an administrator lets you set a new limit. A wrong code alerts the parent."},
- {k:["age","child","kid","teen","parental","parent","adult"],a:"Parental presets cover ages 5–9 and 10–17. You can block apps, websites and categories, and adult sites are always blocked. Pro and Max add the full toolkit."},
- {k:["buddy","skin","skins","3d","animation","character","robot","name"],a:"The buddy is a friendly 3D robot. Your child names it and picks a skin: 1 on Free, 5 on Lite, 15 on Pro and all 20 on Max. Try it at the top of this page. It is coming soon to the app."},
- {k:["windows","mac","linux","iphone","ios","android","system","requirements"],a:"The child’s device must run Windows 10 or 11. The parent app is for Android and is coming soon. There is no Mac, Linux or iPhone version."},
- {k:["install","download","setup","start","set up"],a:"Download the Windows installer, run it as an administrator, accept the Terms and Privacy Notice, then run 'cozmo child-user NAME' to choose the account to protect."},
- {k:["activate","license","key","bought","purchase"],a:"After buying, run 'cozmo activate YOUR-LICENSE-KEY' on the child’s PC. The plan switches on right away."},
- {k:["cancel","refund","money back","billing"],a:"You can cancel any time in the payment provider’s customer portal and keep your plan until the period ends. For refunds, email us and include your order number."},
- {k:["ai","gemini","google","message","bubble"],a:"Short buddy messages and typing paragraphs are written by Google Gemini from a generic prompt and the buddy’s name. No screen content or usage data is sent."},
+ {k:["safe","privacy","data","camera","microphone","mic","spy","keylog","track"],a:"Cozmo never uses the camera or microphone and does not log keystrokes or location."},
+ {k:["live","watch","feed","red eye","eye","screen view"],a:"The live view (Pro and Max) lets your paired phone see the child’s screen over your home Wi-Fi."},
+ {k:["limit","hard","block","3 hours","three hours","locked","lock"],a:"Pick a daily limit of up to 3 hours. Once set, it is locked. Only the trusted person’s one-time code can change it."},
+ {k:["urge","type","typing","paragraph","paste"],a:"The urge blocker asks your child to type a fresh 100-word paragraph by hand before opening apps you chose."},
+ {k:["trusted","unlock","code","forgot"],a:"You choose a trusted person and a code at setup. Running 'cozmo unlock YOUR-CODE' as an administrator lets you set a new limit."},
+ {k:["age","child","kid","teen","parental","parent","adult"],a:"Parental presets cover ages 5–9 and 10–17. You can block apps, websites and categories."},
+ {k:["buddy","skin","skins","3d","animation","character","robot","name"],a:"The buddy is a friendly 3D robot. Your child names it and picks a skin: 1 on Free, 5 on Lite, 15 on Pro and all 20 on Max."},
+ {k:["windows","mac","linux","iphone","ios","android","system","requirements"],a:"The child’s device must run Windows 10 or 11. The parent app is for Android and is coming soon."},
+ {k:["install","download","setup","start","set up"],a:"Download the Windows installer, run it as an administrator, accept the Terms and Privacy Notice, then run 'cozmo child-user NAME'."},
+ {k:["activate","license","key","bought","purchase"],a:"After buying, run 'cozmo activate YOUR-LICENSE-KEY' on the child’s PC."},
+ {k:["cancel","refund","money back","billing"],a:"You can cancel any time in the payment provider’s customer portal. For refunds, email support."},
+ {k:["ai","gemini","google","message","bubble"],a:"Short buddy messages are written by Google Gemini from a generic prompt and the buddy’s name."},
  {k:["uninstall","remove","delete"],a:"As an administrator, run 'cozmo uninstall'. It removes the service and website blocks."},
  {k:["human","contact","email","support","help","agent","person"],a:"You can email us at the address in the footer and a real person will reply."}
 ];
 const log=document.getElementById("log"), botChips=document.getElementById("botChips"), box=document.getElementById("bot");
-function say(t,who){ const d=document.createElement("div"); d.className="max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 "+(who==="me"?"self-end bg-accent text-accent-ink":"self-start border border-line bg-bg"); d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+function say(t,who){ const d=document.createElement("div"); d.className="max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 "+(who==="me"?"self-end bg-accent text-accent-ink":"self-start bg-bg"); d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
 function answer(q){ const s=q.toLowerCase(); let best=null,score=0; KB.forEach(e=>{ const c=e.k.filter(w=>s.includes(w)).length; if(c>score){score=c;best=e;} });
   return best?best.a:"I’m not sure about that one. Try asking about prices, safety, the live view, setup or the free trial, or email us: "+CFG.contact; }
 function ask(q){ if(!q.trim())return; say(q,"me"); setTimeout(()=>say(answer(q),"bot"),250); }
@@ -414,10 +414,12 @@ let model, bones = [], byName = {}, rest = {}, cur = {}, poses = {}, headBone;
 const qP = new THREE.Quaternion(), qM = new THREE.Quaternion(), qD = new THREE.Quaternion(), qX = new THREE.Quaternion(), eul = new THREE.Euler();
 const poseOf = k => { const n = Object.keys(poses).find(x => x.toLowerCase().includes(k)); return poses[n || Object.keys(poses)[0]]; };
 
-function resetPose() { Object.assign(V, { x: 0, vx: 0, y: -1.95, vy: 0, yaw: 0, vyaw: 0, roll: 0, pitch: 0 }); rig.visible = true; rig.position.z = 0; rig.userData.sc = 1; tornado.visible = false; hush(); }
+function resetPose() { Object.assign(V, { x: 0, vx: 0, y: -1.95, vy: 0, yaw: 0, vyaw: 0, roll: 0, pitch: 0 }); rig.visible = true; rig.position.z = 0; rig.userData.sc = 1; tornado.visible = false; }
 
 async function load() {
-  const res = await fetch("buddy.glb"); if (!res.ok) throw new Error("buddy.glb " + res.status);
+  // Keep this path in sync with the exact uploaded filename; relative URLs also work under GitHub Pages project paths.
+  const modelPath = "./poddy_m1_-_stylized_floating_robot_-_posed.glb";
+  const res = await fetch(modelPath); if (!res.ok) throw new Error(modelPath + " " + res.status);
   const buf = await res.arrayBuffer();
   const gltf = await new Promise((ok, bad) => new GLTFLoader().parse(buf, "", ok, bad));
   model = gltf.scene; model.scale.setScalar(SCALE); model.position.set(0, -1.03 * SCALE, 3.8 * SCALE); rig.add(model);
@@ -502,7 +504,7 @@ function frame(dt) {
     tornado.visible = t > .5 && t < 3.6; tornado.position.set(tornX, 0, 0);
     const grow = ease(clamp((t - .5) / .7, 0, 1)) * (1 - ease(clamp((t - 2.7) / .7, 0, 1)));
     tornado.scale.set(grow, grow, grow);
-    rings.forEach((r, i) => { const w = T * (5 + i * .5) * (i % 2 ? 1 : -1); r.rotation.x = Math.PI / 2 + Math.sin(w) * .16; r.rotation.y = Math.cos(w) * .16; r.position.x = Math.sin(T * 3 + i) * .03 * i; });
+    rings.forEach((r, i) => { const w = T * (5 + i * .5) * (i % 2 ? 1 : -1); r.rotation.x = Math.PI / 2 + Math.sin(w) * .16; r.rotation.y = Math.cos(w) * .16; r.position.x = Math.sin(T * 3 + i) * .2; });
     if (t < 1) { yT = BASE_Y + Math.abs(Math.sin(t * 9)) * .05; }
     else if (t < 2.55) {
       const a = e * Math.PI * 6, rad = lerp(.55, .02, e);
@@ -586,7 +588,7 @@ load().then(() => {
   kick();
 }).catch(err => {
   console.error(err); loading.classList.remove("animate-pulse");
-  loading.textContent = "The 3D buddy didn’t load. Put buddy.glb in the same folder as index.html and open the site from a web address (not a file on your phone).";
+  loading.textContent = "The 3D buddy didn’t load. Check that the GLB model file is alongside index.html and open the site from a web address (not a file on your phone).";
 });
 </script>
 </body>
